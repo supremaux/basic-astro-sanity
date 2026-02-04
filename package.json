@@ -1,0 +1,38 @@
+{
+  "name": "basic-astro-sanity",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "sanity:start": "cd sanity && npm start",
+    "sanity:deploy": "cd sanity && npm run deploy"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "@sanity/astro": "^3.2.11",
+    "@sanity/client": "^7.14.1",
+    "@sanity/image-url": "^1.0.2",
+    "@types/react": "^19.2.11",
+    "@types/react-dom": "^19.2.3",
+    "@types/react-router-dom": "^5.3.3",
+    "astro": "^5.17.1",
+    "bootstrap": "^5.3.8",
+    "react": "^19.2.4",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.2.4",
+    "react-is": "^19.2.4",
+    "react-router-dom": "^7.13.0",
+    "sanity": "^5.8.0",
+    "styled-components": "^6.3.8"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.0.0"
+  }
+}

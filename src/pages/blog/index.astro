@@ -1,0 +1,46 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getAllPosts } from "../../lib/sanity";
+import type { Post } from "../../lib/sanity";
+
+const posts: Post[] = await getAllPosts();
+---
+
+<Layout title="Blog">
+  <h1>Blog</h1>
+
+  <div class="row">
+    {
+      posts.map((post) => (
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            {post.mainImage ? (
+              <img
+                src={`https://via.placeholder.com/400x300?text=${encodeURIComponent(post.title)}`}
+                class="card-img-top"
+                alt={post.title}
+                width={400}
+                height={300}
+              />
+            ) : (
+              <img
+                src="https://via.placeholder.com/400x300"
+                class="card-img-top"
+                alt="Placeholder"
+                width={400}
+                height={300}
+              />
+            )}
+            <div class="card-body">
+              <h5 class="card-title">{post.title}</h5>
+              {post.excerpt && <p class="card-text">{post.excerpt}</p>}
+              <a href={`/blog/${post.slug.current}`} class="btn btn-primary">
+                Ler mais
+              </a>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</Layout>

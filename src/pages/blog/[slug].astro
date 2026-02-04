@@ -1,0 +1,48 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getPostBySlug, getAllPosts } from "../../lib/sanity";
+import type { Post } from "../../lib/sanity";
+
+const { slug } = Astro.params;
+const post: Post | null = await getPostBySlug(slug || "");
+
+if (!post) {
+  return Astro.redirect("/404");
+}
+
+// Gerar paths estáticos
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+
+  return posts.map((post) => ({
+    params: { slug: post.slug.current },
+  }));
+}
+---
+
+<Layout title={post.title}>
+  <article>
+    <h1>{post.title}</h1>
+
+    <div class="mb-4">
+      <img
+        src="https://via.placeholder.com/800x400"
+        alt="Imagem Destacada"
+        class="img-fluid rounded"
+        width={800}
+        height={400}
+      />
+    </div>
+
+    <p class="lead">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+      commodo consequat.
+    </p>
+
+    <div class="mt-4">
+      <a href="/blog" class="btn btn-secondary"> ← Voltar para o Blog </a>
+    </div>
+  </article>
+</Layout>
